@@ -1012,8 +1012,9 @@ body.apply-modal-open{overflow:hidden}
   };
   // 2026-12-19 09:00 KST = 2026-12-19 00:00 UTC
   const OPEN_AT = Date.parse('2026-12-19T00:00:00Z');
-  // 신청 링크는 아직 열지 않아요. 예온쌤이 열라고 하면 true로 바꾸기 (그 전까지는 누르면 오픈 안내만 보여요)
-  const LINKS_READY = false;
+  // 신규 접수: 12/19(토) 9:00 ~ 12/23(수) 21:00에만 버튼이 신청폼으로 열려요 (12/18 선접수는 비문학 교실 공지에서만)
+  const LINKS_READY = true;
+  const CLOSE_AT = Date.parse('2026-12-23T12:00:00Z'); // 12/23 21:00 KST
   const genericLinks = Array.from(document.querySelectorAll('[data-enrollment-link="true"]'));
   const formLinks = Array.from(document.querySelectorAll('[data-form-link]'));
   const modal = document.getElementById('applyChoiceModal');
@@ -1038,7 +1039,7 @@ body.apply-modal-open{overflow:hidden}
   }
   function goApply(e) {
     if (e) e.preventDefault();
-    if (!LINKS_READY || Date.now() < OPEN_AT) { openNotice(); return; }
+    if (!LINKS_READY || Date.now() < OPEN_AT || Date.now() >= CLOSE_AT) { activateLinks(); openNotice(); return; }
     if (!chooser) return;
     chooser.classList.add('is-open');
     chooser.setAttribute('aria-hidden','false');
@@ -1050,7 +1051,7 @@ body.apply-modal-open{overflow:hidden}
   }
 
   function activateLinks() {
-    const isOpen = LINKS_READY && Date.now() >= OPEN_AT;
+    const isOpen = LINKS_READY && Date.now() >= OPEN_AT && Date.now() < CLOSE_AT;
 
     genericLinks.forEach(link => {
       link.removeAttribute('target');
@@ -1077,7 +1078,8 @@ body.apply-modal-open{overflow:hidden}
     if (desc) {
       desc.textContent = isOpen
         ? '1월 비문학 독해 수업 신청을 받고 있습니다.'
-        : '1월 비문학 독해 수업은 12/19(토) 오전 9시에 신청이 열립니다.';
+        : Date.now() >= CLOSE_AT ? '1월 비문학 독해 수업 신청이 마감되었습니다. 2월 모집을 기다려 주세요.'
+        : '1월 비문학 독해 수업은 12/19(토) 오전 9시에 신청이 열립니다. (12/23(수) 저녁 9시 마감)';
     }
   }
 
@@ -1086,6 +1088,7 @@ body.apply-modal-open{overflow:hidden}
     const delay = OPEN_AT - Date.now();
     setTimeout(activateLinks, Math.min(delay + 500, 2147483647));
   }
+  if (Date.now() < CLOSE_AT) setTimeout(activateLinks, Math.min(CLOSE_AT - Date.now() + 500, 2147483647));
 })();
 </script>
 </body>
