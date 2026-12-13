@@ -508,6 +508,49 @@ button.seat-btn{
   .unified-apply-btn{width:100%;min-width:0}
 }
 </style>
+<style>
+/* 1월: 실시간 줌반 / 녹화 관리반 */
+.track-pick{max-width:980px;margin:0 auto 30px;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.track-pick-btn{display:flex;flex-direction:column;gap:6px;padding:20px 22px;border-radius:20px;background:#fff;border:2px solid #eadac8;text-decoration:none;color:#15213b;box-shadow:0 10px 28px rgba(75,49,28,.07);transition:.2s ease}
+.track-pick-btn b{font-size:20px;color:#b53a2b}
+.track-pick-btn small{color:#70665d;font-size:14px;line-height:1.5}
+.track-pick-btn:hover{border-color:#b53a2b;transform:translateY(-2px)}
+.track{max-width:1100px;margin:0 auto 34px;padding:28px 26px;border-radius:28px;background:#fffaf3;border:1px solid #eadac8;scroll-margin-top:90px}
+.track-rec{background:#f4f7fb;border-color:#d6dfeb}
+.track-head{text-align:center;margin-bottom:22px}
+.track-tag{display:inline-block;padding:7px 14px;border-radius:999px;background:#b53a2b;color:#fff;font-weight:900;font-size:14px}
+.track-rec .track-tag{background:#2f4a72}
+.track-head h3{margin:12px 0 8px;font-size:26px;color:#15213b;letter-spacing:-.03em}
+.track-head p{margin:0;color:#5f554d;line-height:1.7}
+.rec-grid{grid-template-columns:repeat(3,1fr)!important}
+.rec-grid .seat-card{min-height:190px}
+.track-rec .seat-grade{background:#dfe7f2;color:#2f4a72}
+.rec-rules{max-width:760px;margin:24px auto 0;padding:22px 24px;border-radius:20px;background:#fff;border:2px solid #2f4a72}
+.rec-rules>strong{display:block;font-size:18px;color:#2f4a72;margin-bottom:10px}
+.rec-rules ol{margin:0;padding-left:20px;color:#3a2f24;line-height:1.85}
+.rec-rules b{color:#15213b}
+.rec-why{margin:12px 0 0;color:#70665d;font-size:14px}
+.rec-intro{margin:0 0 12px;color:#5f554d;line-height:1.7}
+.btn-rec{background:#2f4a72!important;color:#fff!important;border-color:#2f4a72!important}
+.form-chooser{position:fixed;inset:0;z-index:9999;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(15,25,45,.55)}
+.form-chooser.is-open{display:flex}
+.fc-dialog{position:relative;width:100%;max-width:440px;background:#fff;border-radius:24px;padding:30px 24px 22px;box-shadow:0 24px 60px rgba(0,0,0,.25)}
+.fc-close{position:absolute;top:12px;right:14px;border:0;background:none;font-size:28px;line-height:1;cursor:pointer;color:#70665d}
+.fc-kicker{margin:0 0 6px;font-size:13px;font-weight:900;color:#b53a2b;letter-spacing:.04em}
+.fc-dialog h2{margin:0 0 18px;font-size:23px;color:#15213b;letter-spacing:-.03em}
+.fc-opt{display:flex;flex-direction:column;gap:4px;padding:16px 18px;margin-bottom:10px;border-radius:16px;background:#b53a2b;color:#fff!important;text-decoration:none}
+.fc-opt b{font-size:18px}
+.fc-opt small{font-size:13px;opacity:.9}
+.fc-opt.rec{background:#2f4a72}
+.fc-note{margin:6px 0 0;text-align:center;font-size:13px;color:#70665d}
+.rec-apply-btn{background:#2f4a72!important}
+@media(max-width:760px){
+  .track{padding:22px 16px}
+  .track-head h3{font-size:22px}
+  .rec-grid{grid-template-columns:1fr!important}
+  .rec-rules{padding:18px 16px}
+}
+</style>
 </head>
 <body>
 <div class="announcement"><div class="container inner"><span>예온쌤 비문학 독해 · 읽고, 찾고, 연결하고, 정리하는 수업</span><a href="#" data-enrollment-link="true" target="_blank" rel="noopener">수업 신청 →</a></div></div>
@@ -529,7 +572,7 @@ button.seat-btn{
 <p class="hero-kicker">책은 읽는데, 독해 실력은 늘지 않는 아이</p>
 <h1>글을 읽는 법이 달라지면<br/><em>독해도 달라집니다.</em></h1>
 <p class="hero-desc">책은 읽는데 내용이 남지 않고,<br/>중심내용과 요약에서 자꾸 막힌다면<br/><strong>문제를 더 풀기 전에, 먼저 ‘어떻게 읽어야 하는지’를 배워야 합니다.</strong></p>
-<div class="hero-actions"><a class="btn btn-gold" href="#" data-enrollment-link="true" target="_blank" rel="noopener">12월 수업 신청하기</a><a class="btn btn-light" href="https://open.kakao.com/o/scRfgdei" target="_blank">수업 문의하기</a></div><p class="hero-proofline">예습 → 1:1 피드백 → 질문식 Zoom 수업 → 복습 적용까지 한 흐름으로 진행합니다.</p>
+<div class="hero-actions"><a class="btn btn-gold" href="#" data-form-link="zoom">실시간 줌반 신청</a><a class="btn btn-gold btn-rec" href="#" data-form-link="rec">녹화 관리반 신청</a><a class="btn btn-light" href="https://open.kakao.com/o/scRfgdei" target="_blank">수업 문의하기</a></div><p class="hero-proofline">예습 → 1:1 피드백 → 질문식 Zoom 수업 → 복습 적용까지 한 흐름으로 진행합니다.</p>
 </div>
 <div class="hero-visual reveal">
 <div class="visual-top"><span>READING ROUTINE</span><small>읽는 힘이 쌓이는 순서</small></div>
@@ -587,52 +630,7 @@ button.seat-btn{
 </div>
 </section>
 
-<section class="section seat-apply" id="apply">
-<div class="container">
-<div class="seat-head reveal">
-<span class="eyebrow">CLASS SCHEDULE</span>
-<h2>12월 수업 시간 안내</h2>
-<p><strong>신청은 하나의 통합 신청폼에서 원하는 반을 선택하는 방식으로 진행됩니다.</strong></p>
-</div>
 
-<div class="grade3-closed-notice reveal">
-<strong>12월 비문학 독해 모집</strong>
-<span><strong>11/21(토) 오전 9시 ~ 11/25(수) 저녁 9시 마감</strong><br>각 반 최대 20명 · 신청서 작성 순서가 아닌 입금 완료 순으로 확정됩니다.</span>
-</div>
-
-<div class="seat-grid unified-schedule-grid">
-<article class="seat-card reveal">
-<span class="seat-grade">초1·2학년</span>
-<strong>금요일 오후 6:20</strong>
-<p>저학년 눈높이로 문장과 문단을 차근차근 읽는 방법부터 익힙니다.</p>
-</article>
-
-<article class="seat-card reveal">
-<span class="seat-grade">초2·3학년</span>
-<strong>화요일 오후 7:30</strong>
-<p>중심내용을 찾고 문단의 관계를 연결하며 읽는 힘을 기릅니다.</p>
-</article>
-
-<article class="seat-card reveal">
-<span class="seat-grade">초4학년</span>
-<strong>월요일 오후 9:00</strong>
-<p>중심내용과 글의 구조 읽기를 본격적으로 연결합니다.</p>
-</article>
-
-<article class="seat-card reveal">
-<span class="seat-grade">초5·6학년</span>
-<strong>화요일 오후 9:00</strong>
-<p>글의 구조와 요약, 근거 찾기까지 독해의 깊이를 높입니다.</p>
-</article>
-</div>
-
-<p class="seat-note reveal">Zoom 실시간 수업 · 주 1회 / 월 4회 · 월 10만원 · 복습 영상 제공</p>
-<div class="unified-apply-box reveal">
-<p><strong>신청폼에서 아이에게 맞는 반을 선택해 주세요.</strong><br>정원이 마감된 반은 신청폼에서 자동으로 선택할 수 없게 됩니다.</p>
-<a class="seat-btn unified-apply-btn" href="#" data-enrollment-link="true" target="_blank" rel="noopener">12월 수업 신청하기</a>
-</div>
-</div>
-</section>
 
 <section class="section problem" id="why">
 <div class="container">
@@ -661,7 +659,7 @@ button.seat-btn{
 <article class="flow-card reveal" data-step="04"><span class="flow-tag">내 말로 정리하기</span><h3>읽은 내용을 다시 조직합니다.</h3><p>모든 내용을 옮기지 않고 핵심만 남겨 요약하고, 서술형과 문제에서도 글 안의 근거를 확인합니다.</p><ul><li>요약</li><li>서술형</li><li>근거 찾기</li></ul></article>
 </div>
 </div>
-</section><section class="mid-cta"><div class="container mid-cta-inner reveal"><div><span>우리 아이도 이런 읽기 연습이 필요할까요?</span><strong>수업 방식이 궁금하다면 먼저 문의해보세요.</strong></div><div class="mid-cta-actions"><a class="btn btn-light" href="https://open.kakao.com/o/scRfgdei" target="_blank">수업 문의하기</a><a class="btn btn-gold" href="#" data-enrollment-link="true" target="_blank" rel="noopener">12월 수업 신청하기</a></div></div></section>
+</section><section class="mid-cta"><div class="container mid-cta-inner reveal"><div><span>우리 아이도 이런 읽기 연습이 필요할까요?</span><strong>수업 방식이 궁금하다면 먼저 문의해보세요.</strong></div><div class="mid-cta-actions"><a class="btn btn-gold" href="#" data-form-link="zoom">실시간 줌반 신청</a><a class="btn btn-gold btn-rec" href="#" data-form-link="rec">녹화 관리반 신청</a><a class="btn btn-light" href="https://open.kakao.com/o/scRfgdei" target="_blank">수업 문의하기</a></div></div></section>
 <section class="section proof">
 <div class="container proof-grid">
 <div class="proof-copy reveal"><span class="eyebrow">REAL READING</span><h2>아이 머릿속에서 일어나는 읽기를<br/>종이 위에 보이게 합니다.</h2><p>밑줄을 많이 긋는 것이 목표가 아닙니다. 질문, 지시어, 접속어, 화제, 중심문장, 정보 관계를 확인하며 <strong>왜 이 정보가 중요한지</strong> 생각하게 합니다.</p><div class="proof-note"><strong>정답을 외우는 표시가 아니라, 생각하며 읽는 흔적입니다.</strong><br/>수업이 쌓일수록 아이가 처음 보는 글에서도 배운 읽기 방법을 스스로 적용하는지 확인합니다.</div></div>
@@ -703,6 +701,8 @@ button.seat-btn{
 <div class="fit-item"><span class="fit-icon">–</span><p>예습과 복습 없이 수업 시간 한 번으로 끝내고 싶은 경우</p></div>
 <div class="fit-item"><span class="fit-icon">–</span><p>짧은 기간에 점수만 즉시 올리는 문제풀이 비법을 기대하는 경우</p></div>
 <div class="fit-item"><span class="fit-icon">–</span><p>아이 대신 선생님이나 부모가 글을 분석해주길 원하는 경우</p></div>
+<div class="fit-item"><span class="fit-icon">–</span><p>집에서의 연습 없이 수업만으로 아이가 달라지길 기대하는 경우</p></div>
+<div class="fit-item"><span class="fit-icon">–</span><p>한 번, 혹은 한 달 수업만으로 아이의 변화를 기대하는 경우</p></div>
 </div></div>
 </div>
 </div>
@@ -744,19 +744,15 @@ button.seat-btn{
 
 
 <details><summary>한 반 최대 인원은 몇 명인가요?</summary>
-<p>현재는 <strong>한 반 최대 20명</strong>으로 운영하고 있습니다.</p>
+<p>실시간 줌반은 <strong>한 반 최대 20명</strong>으로 운영하고 있습니다. 녹화 관리반은 정원 제한 없이 모집합니다.</p>
 <p>다만 정해진 인원을 채우는 것이 목표가 아니라, 제가 <strong>예습·복습을 확인하고 1:1 피드백까지 직접 할 수 있는 인원</strong>만 받고 있습니다. 운영 상황에 따라 최대 인원은 추후 조금 달라질 수 있습니다.</p>
 </details>
 
 <details><summary>이 수업은 매달 모집하나요?</summary>
 <p>네. 비문학 독해 수업은 <strong>매달 이어서 진행하는 월 단위 수업</strong>입니다.</p>
-<p>신규 모집은 매달 약 1주일 동안 진행합니다.<br><strong>12월 수업 모집은 11/21(토) 오전 9시부터 11/25(수) 저녁 9시까지</strong> 접수합니다.</p>
+<p>매달 18일 무렵 기존 수강생 먼저 접수를 받고, 다음 날 오전 9시부터 약 5일 동안 신규 접수를 받습니다.<br><strong>1월 수업 모집은 12/19(토) 오전 9시부터 12/23(수) 저녁 9시까지</strong> 접수합니다.</p>
 </details>
 
-<details><summary>11월 수업 신청은 마감되었나요?</summary>
-<p>네. <strong>11월 비문학 독해 수업 접수는 모두 마감</strong>되었습니다.</p>
-<p>독해 수업은 매달 진행합니다. <strong>12월 비문학 독해 수업은 11/21(토) 오전 9시부터 11/25(수) 저녁 9시까지</strong> 모집합니다.</p>
-</details>
 
 <details><summary>수업 시간과 수강료가 어떻게 되나요?</summary>
 <div class="faq-schedule">
@@ -765,18 +761,126 @@ button.seat-btn{
 <p><strong>초4학년</strong><span>월요일 오후 9:00</span></p>
 <p><strong>초5·6학년</strong><span>화요일 오후 9:00</span></p>
 </div>
-<p class="faq-meta">Zoom 실시간 수업으로 <strong>주 1회, 월 4회</strong> 진행하며 수강료는 <strong>월 10만원</strong>입니다. 수업 후에는 <strong>복습 영상</strong>을 제공합니다.<br/><small>※ 수업 시간은 모집 인원 및 반 편성에 따라 추후 일부 변동될 수 있습니다.</small></p>
+<p class="faq-meta"><b>실시간 줌반</b>은 Zoom 실시간 수업으로 <strong>주 1회, 월 4회</strong> 진행하며 수강료는 <strong>월 10만원</strong>입니다. 수업 후에는 <strong>복습 영상</strong>을 제공합니다.<br/><b>녹화 관리반</b>은 초저반 · 초4반 · 초5·6반으로 <strong>매주 목요일</strong> 수업 영상을 보내드리며, 수강료는 같은 <strong>월 10만원</strong>입니다.<br/><small>※ 수업 시간은 모집 인원 및 반 편성에 따라 추후 일부 변동될 수 있습니다.</small></p>
+</details>
+
+<details><summary>녹화 관리반은 어떻게 진행되나요?</summary>
+<p>녹화 관리반은 <strong>초저반 · 초4반 · 초5·6반</strong> 세 반으로, <strong>매주 목요일</strong>에 수업 영상이 올라갑니다. 수강료는 실시간 줌반과 같은 <strong>월 10만원</strong>입니다.</p>
+<p>영상만 보고 끝나는 인강이 아니라, <strong>매주 복습을 확인하는 관리형 수업</strong>이에요. 영상과 자료는 <strong>예온쌤 비문학 교실</strong>(아이 전용 사이트)에 올라오고, 영상은 1주일 동안 볼 수 있어요.</p>
+<p>영상을 보고 <strong>복습을 올리면 다음 주 영상이 열려요.</strong> 예습을 올리면 <strong>예온쌤 1:1 예습 피드백</strong>을 받아요. 복습을 올리지 않아 못 본 수업은 환불이 어려워요. 일정이 있는 주에는 미리 말씀해 주세요.</p>
 </details>
 
 </div>
 </div>
 </section>
 
+<section class="section seat-apply" id="apply">
+<div class="container">
+<div class="seat-head reveal">
+<span class="eyebrow">CLASS SCHEDULE</span>
+<h2>1월 수업 안내</h2>
+<p><strong>실시간 줌반과 녹화 관리반 중 원하는 방식을 골라 신청해 주세요.</strong></p>
+</div>
+
+<div class="grade3-closed-notice reveal">
+<strong>1월 비문학 독해 모집</strong>
+<span><strong>12/19(토) 오전 9시 ~ 12/23(수) 저녁 9시 마감</strong><br>실시간 줌반과 녹화 관리반 모두 수강료는 월 10만원으로 같습니다.</span>
+</div>
+
+<div class="track reveal" id="apply-zoom">
+<div class="track-head">
+<span class="track-tag">실시간 줌반</span>
+<h3>Zoom으로 매주 실시간 수업</h3>
+<p>주 1회 / 월 4회 · 월 10만원 · 복습 영상 제공<br>각 반 최대 20명 · 신청서 작성 순서가 아닌 입금 완료 순으로 확정됩니다.</p>
+</div>
+<div class="seat-grid unified-schedule-grid">
+<article class="seat-card">
+<span class="seat-grade">초1·2학년</span>
+<strong>금요일 오후 6:20</strong>
+<p>저학년 눈높이로 문장과 문단을 차근차근 읽는 방법부터 익힙니다.</p>
+</article>
+
+<article class="seat-card">
+<span class="seat-grade">초2·3학년</span>
+<strong>화요일 오후 7:30</strong>
+<p>중심내용을 찾고 문단의 관계를 연결하며 읽는 힘을 기릅니다.</p>
+</article>
+
+<article class="seat-card">
+<span class="seat-grade">초4학년</span>
+<strong>월요일 오후 9:00</strong>
+<p>중심내용과 글의 구조 읽기를 본격적으로 연결합니다.</p>
+</article>
+
+<article class="seat-card">
+<span class="seat-grade">초5·6학년</span>
+<strong>화요일 오후 9:00</strong>
+<p>글의 구조와 요약, 근거 찾기까지 독해의 깊이를 높입니다.</p>
+</article>
+</div>
+<div class="unified-apply-box">
+<p>정원이 마감된 반은 신청폼에서 자동으로 선택할 수 없게 됩니다.</p>
+<a class="seat-btn unified-apply-btn" href="#" data-form-link="zoom" target="_blank" rel="noopener">실시간 줌반 신청하기</a>
+</div>
+</div>
+
+<div class="track track-rec reveal" id="apply-rec">
+<div class="track-head">
+<span class="track-tag">녹화 관리반</span>
+<h3>녹화 영상 수업 + 매주 복습 관리</h3>
+<p>매주 목요일 수업 영상 · 월 4회 · 월 10만원 · 정원 제한 없음<br>편한 시간에 듣되, 혼자 두지 않고 매주 곁에서 함께 챙기는 수업이에요.</p>
+</div>
+<div class="seat-grid rec-grid">
+<article class="seat-card">
+<span class="seat-grade">초저반</span>
+<strong>매주 목요일 영상 업로드</strong>
+<p>저학년 눈높이로 문장과 문단을 차근차근 읽고 중심내용을 찾는 방법을 익힙니다.</p>
+</article>
+<article class="seat-card">
+<span class="seat-grade">초4반</span>
+<strong>매주 목요일 영상 업로드</strong>
+<p>중심내용과 글의 구조 읽기를 본격적으로 연결합니다.</p>
+</article>
+<article class="seat-card">
+<span class="seat-grade">초5·6반</span>
+<strong>매주 목요일 영상 업로드</strong>
+<p>글의 구조와 요약, 근거 찾기까지 독해의 깊이를 높입니다.</p>
+</article>
+</div>
+<div class="rec-rules">
+<strong>녹화 관리반은 이렇게 함께해요</strong>
+<p class="rec-intro">편한 시간에 듣되, 밀리지 않도록 이것 하나만 지켜 주세요.</p>
+<ol>
+<li>📹 매주 <b>목요일</b>, 비문학 교실에 수업 영상이 올라와요. (1주일 동안 볼 수 있어요)</li>
+<li>✏️ 영상을 보고 <b>복습을 올리면 다음 주 영상이 열려요.</b></li>
+<li>📝 예습을 올리면 <b>예온쌤 1:1 예습 피드백</b>을 받아요.</li>
+<li>🙏 복습을 올리지 않아 못 본 수업은 <b>환불이 어려워요.</b> 일정이 있으면 미리 말씀해 주세요.</li>
+</ol>
+<p class="rec-why">수업 자료 · 피드백 · 매일 어휘와 독해 연습까지 비문학 교실 한곳에서 챙길 수 있어요. 🌱</p>
+</div>
+<div class="unified-apply-box">
+<p>신청서에서 위 약속에 동의해 주시면 신청이 마무리돼요.</p>
+<a class="seat-btn unified-apply-btn rec-apply-btn" href="#" data-form-link="rec" target="_blank" rel="noopener">녹화 관리반 신청하기</a>
+</div>
+</div>
+</div>
+</section>
+
 <section class="section final-cta">
-<div class="container reveal"><span class="eyebrow" style="color:#ffd08b">START</span><h2>문제집 한 권 더 풀기 전에,<br/>읽는 방법부터 바꿔주세요.</h2><p>처음 보는 글에서도 무엇을 찾아야 하는지 알고,<br/>핵심을 찾고 근거를 확인해 자기 말로 정리하는 힘을 기릅니다.</p><div class="final-line">FIND → CONNECT → EXPLAIN</div><div class="hero-actions" style="justify-content:center"><a class="btn btn-gold" href="#" data-enrollment-link="true" target="_blank" rel="noopener">12월 수업 신청하기</a><a class="btn btn-light" href="https://open.kakao.com/o/scRfgdei" target="_blank">수업 문의하기</a></div></div>
+<div class="container reveal"><span class="eyebrow" style="color:#ffd08b">START</span><h2>문제집 한 권 더 풀기 전에,<br/>읽는 방법부터 바꿔주세요.</h2><p>처음 보는 글에서도 무엇을 찾아야 하는지 알고,<br/>핵심을 찾고 근거를 확인해 자기 말로 정리하는 힘을 기릅니다.</p><div class="final-line">FIND → CONNECT → EXPLAIN</div><div class="hero-actions" style="justify-content:center"><a class="btn btn-gold" href="#" data-form-link="zoom">실시간 줌반 신청</a><a class="btn btn-gold btn-rec" href="#" data-form-link="rec">녹화 관리반 신청</a><a class="btn btn-light" href="https://open.kakao.com/o/scRfgdei" target="_blank">수업 문의하기</a></div></div>
 </section>
 </main>
 <footer><div class="container footer-inner"><div><strong>예온쌤 비문학 독해</strong><span>처음 보는 글도 핵심을 찾고 스스로 정리할 수 있도록.</span></div><div class="footer-links"><a href="https://open.kakao.com/o/scRfgdei" target="_blank">수업 문의하기</a><a href="#" data-enrollment-link="true" target="_blank" rel="noopener">수업 신청하기</a></div></div></footer>
+<div class="form-chooser" id="formChooser" aria-hidden="true" role="dialog" aria-label="수업 신청 방식 선택">
+<div class="fc-dialog">
+<button class="fc-close" type="button" aria-label="닫기">×</button>
+<p class="fc-kicker">1월 비문학 독해 수업 신청</p>
+<h2>어떤 반으로 신청할까요?</h2>
+<a class="fc-opt" href="#" data-form-link="zoom"><b>실시간 줌반 신청</b><small>정해진 시간에 Zoom으로 함께 · 반별 20명</small></a>
+<a class="fc-opt rec" href="#" data-form-link="rec"><b>녹화 관리반 신청</b><small>매주 목요일 영상 + 복습 관리 · 정원 없음</small></a>
+<p class="fc-note">누르면 신청서(구글 폼)로 바로 연결돼요.</p>
+</div>
+</div>
 <div class="mobile-cta"><a class="q" href="https://open.kakao.com/o/scRfgdei" target="_blank">문의</a><a class="a" href="#" data-enrollment-link="true" target="_blank" rel="noopener">수업 신청하기</a></div>
 <script>
 const io=new IntersectionObserver((entries)=>entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('show')}),{threshold:.08});
@@ -812,10 +916,10 @@ body.apply-modal-open{overflow:hidden}
 <div class="apply-choice-dialog apply-closed-dialog">
 <button aria-label="신청창 닫기" class="apply-choice-close" type="button">×</button>
 <p class="apply-choice-kicker">CLASS APPLICATION</p>
-<h2 id="applyChoiceTitle">12월 비문학 독해 모집</h2>
-<p class="apply-choice-desc" id="applyChoiceDesc">12월 비문학 독해 수업은 11/21(토) 오전 9시에 신청이 열립니다.</p>
+<h2 id="applyChoiceTitle">1월 비문학 독해 모집</h2>
+<p class="apply-choice-desc" id="applyChoiceDesc">1월 비문학 독해 수업은 12/19(토) 오전 9시에 신청이 열립니다.</p>
 <div class="apply-closed-box">
-<strong>11/21(토) 오전 9시 ~ 11/25(수) 저녁 9시 마감</strong><br><a class="btn btn-primary" href="#" data-enrollment-link="true" target="_blank" rel="noopener" style="display:inline-flex;margin-top:14px">11/21 오전 9시 신청 오픈</a>
+<strong>12/19(토) 오전 9시 ~ 12/23(수) 저녁 9시 마감</strong><br><span class="btn btn-primary" style="display:inline-flex;margin-top:14px">12/19 오전 9시 신청 오픈</span>
 </div>
 <button class="apply-closed-confirm" type="button">닫기</button>
 </div>
@@ -902,17 +1006,23 @@ body.apply-modal-open{overflow:hidden}
 
 <script>
 (function(){
-  const FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSeMvbAJkWRYmgeQR-ndjFn6CMiAZq35ijjoQ5h2nN0WyEMJ9w/viewform?usp=sharing&ouid=102673297466386811089';
-  // 2026-11-21 09:00 KST = 2026-11-21 00:00 UTC
-  const OPEN_AT = Date.parse('2026-11-21T00:00:00Z');
-  const links = Array.from(document.querySelectorAll('[data-enrollment-link="true"]'));
+  const FORMS = {
+    zoom: 'https://docs.google.com/forms/d/186NMhX_SP0TYdr2hCalFqSej_IuXoeOWdKXjp-p3TzI/viewform',
+    rec: 'https://docs.google.com/forms/d/1gjXgONzdM8mLL0KCx7mcIAdAvDhLdO_gHxjA1DUX-es/viewform'
+  };
+  // 2026-12-19 09:00 KST = 2026-12-19 00:00 UTC
+  const OPEN_AT = Date.parse('2026-12-19T00:00:00Z');
+  // 신청 링크는 아직 열지 않아요. 예온쌤이 열라고 하면 true로 바꾸기 (그 전까지는 누르면 오픈 안내만 보여요)
+  const LINKS_READY = false;
+  const genericLinks = Array.from(document.querySelectorAll('[data-enrollment-link="true"]'));
+  const formLinks = Array.from(document.querySelectorAll('[data-form-link]'));
   const modal = document.getElementById('applyChoiceModal');
   const desc = document.getElementById('applyChoiceDesc');
 
   function openNotice(e) {
     if (e) e.preventDefault();
     if (!modal) {
-      alert('12월 비문학 독해 수업 신청은 11/21(토) 오전 9시에 열립니다.');
+      alert('1월 비문학 독해 수업 신청은 12/19(토) 오전 9시에 열립니다.');
       return;
     }
     modal.classList.add('is-open');
@@ -920,19 +1030,43 @@ body.apply-modal-open{overflow:hidden}
     document.body.classList.add('apply-modal-open');
   }
 
-  function activateLinks() {
-    const isOpen = Date.now() >= OPEN_AT;
+  const chooser = document.getElementById('formChooser');
+  function closeChooser() {
+    if (!chooser) return;
+    chooser.classList.remove('is-open');
+    chooser.setAttribute('aria-hidden','true');
+  }
+  function goApply(e) {
+    if (e) e.preventDefault();
+    if (!LINKS_READY || Date.now() < OPEN_AT) { openNotice(); return; }
+    if (!chooser) return;
+    chooser.classList.add('is-open');
+    chooser.setAttribute('aria-hidden','false');
+  }
+  if (chooser) {
+    chooser.querySelector('.fc-close').addEventListener('click', closeChooser);
+    chooser.addEventListener('click', ev => { if (ev.target === chooser) closeChooser(); });
+    chooser.querySelectorAll('[data-form-link]').forEach(a => a.addEventListener('click', () => setTimeout(closeChooser, 300)));
+  }
 
-    links.forEach(link => {
-      if (isOpen) {
-        link.setAttribute('href', FORM_URL);
+  function activateLinks() {
+    const isOpen = LINKS_READY && Date.now() >= OPEN_AT;
+
+    genericLinks.forEach(link => {
+      link.removeAttribute('target');
+      link.setAttribute('href', '#');
+      link.removeEventListener('click', openNotice);
+      link.removeEventListener('click', goApply);
+      link.addEventListener('click', goApply);
+    });
+
+    formLinks.forEach(link => {
+      const url = FORMS[link.getAttribute('data-form-link')];
+      if (isOpen && url) {
+        link.setAttribute('href', url);
         link.setAttribute('target', '_blank');
         link.setAttribute('rel', 'noopener');
         link.removeEventListener('click', openNotice);
-
-        if (link.textContent.trim() === '11/21 오전 9시 신청 오픈') {
-          link.textContent = '12월 수업 신청하기';
-        }
       } else {
         link.setAttribute('href', '#');
         link.removeAttribute('target');
@@ -942,13 +1076,13 @@ body.apply-modal-open{overflow:hidden}
 
     if (desc) {
       desc.textContent = isOpen
-        ? '12월 비문학 독해 수업 신청을 받고 있습니다.'
-        : '12월 비문학 독해 수업은 11/21(토) 오전 9시에 신청이 열립니다.';
+        ? '1월 비문학 독해 수업 신청을 받고 있습니다.'
+        : '1월 비문학 독해 수업은 12/19(토) 오전 9시에 신청이 열립니다.';
     }
   }
 
   activateLinks();
-  if (Date.now() < OPEN_AT) {
+  if (LINKS_READY && Date.now() < OPEN_AT) {
     const delay = OPEN_AT - Date.now();
     setTimeout(activateLinks, Math.min(delay + 500, 2147483647));
   }
