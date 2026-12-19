@@ -954,6 +954,24 @@ button.seat-btn{
       var s=document.createElement('span'); s.className='vac-closed'; s.textContent='겨울방학 특강 신청이 마감되었어요'; a.replaceWith(s);
     });
   }
+  // 특강 안내로 가기: 사진이 늦게 뜨며 자리가 밀려도 다시 맞춤
+  function goVac(behavior){
+    var el=document.getElementById('apply-vac'); if(!el) return;
+    var head=document.querySelector('header'); var off=(head?head.offsetHeight:70)+12;
+    window.scrollTo({top:el.getBoundingClientRect().top+window.scrollY-off,behavior:behavior||'instant'});
+  }
+  function settleVac(){
+    document.querySelectorAll('img[loading="lazy"]').forEach(function(im){im.loading='eager';});
+    var el=document.getElementById('apply-vac'); if(el) el.classList.add('show');
+    var stop=false; function cancel(){stop=true;}
+    window.addEventListener('wheel',cancel,{once:true,passive:true}); window.addEventListener('touchstart',cancel,{once:true,passive:true});
+    goVac('instant');
+    [150,400,800,1300,2000,3000].forEach(function(t){ setTimeout(function(){ if(!stop) goVac('instant'); },t); });
+  }
+  document.querySelectorAll('a[href="#apply-vac"]').forEach(function(a){
+    a.addEventListener('click',function(e){ e.preventDefault(); if(history&&history.replaceState) history.replaceState(null,'','#apply-vac'); settleVac(); });
+  });
+  window.addEventListener('load',function(){ if(location.hash==='#apply-vac') setTimeout(settleVac,80); });
   check(); if(Date.now()<END) setTimeout(check,Math.min(END-Date.now()+500,2147483647));
 })();
 </script>
